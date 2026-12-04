@@ -70,7 +70,7 @@ namespace BikeShop.Windows
                 DeliveryDate = o.DeliveryDate
             }).ToList();
 
-            dgOrders.ItemsSource = allOrders;
+            icOrders.ItemsSource = allOrders;
         }
 
         private string FormatAddress(PickupPoints point)
@@ -96,24 +96,50 @@ namespace BikeShop.Windows
             }
         }
 
-        private void DgOrders_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        private void IcOrders_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (!CurrentUser.IsAdmin) return;
-            var selected = dgOrders.SelectedItem as OrderDisplay;
+
+            var border = FindParent<Border>(e.OriginalSource as DependencyObject);
+            if (border == null) return;
+
+            var selected = border.DataContext as OrderDisplay;
             if (selected == null) return;
+
             OpenEditWindow(selected);
+        }
+
+        private T FindParent<T>(DependencyObject child) where T : DependencyObject
+        {
+            DependencyObject parentObject = VisualTreeHelper.GetParent(child);
+            if (parentObject == null) return null;
+
+            T parent = parentObject as T;
+            if (parent != null)
+                return parent;
+            else
+                return FindParent<T>(parentObject);
         }
 
         private void BtnAddOrder_Click(object sender, RoutedEventArgs e)
         {
             OpenEditWindow(null);
         }
+
         private void BtnDeleteOrder_Click(object sender, RoutedEventArgs e)
         {
-            var selected = dgOrders.SelectedItem as OrderDisplay;
+            var border = FindParent<Border>(sender as DependencyObject);
+            if (border == null)
+            {
+                MessageBox.Show("Пожалуйста, выберите заказ для удаления.",
+                    "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            var selected = border.DataContext as OrderDisplay;
             if (selected == null)
             {
-                MessageBox.Show("Пожалуйста, выберите заказ в таблице для удаления.",
+                MessageBox.Show("Пожалуйста, выберите заказ для удаления.",
                     "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -164,6 +190,7 @@ namespace BikeShop.Windows
                 _editWindow.Activate();
                 return;
             }
+
             _editWindow = new OrderEditWindow(order);
             _editWindow.Owner = this;
             _editWindow.Closed += (s, args) =>
