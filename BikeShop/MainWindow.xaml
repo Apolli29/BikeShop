@@ -63,10 +63,9 @@
             </Border>
 
             <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="10">
-            <ListBox x:Name="icProducts"
-         BorderThickness="0"
-         Background="Transparent"
-         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox x:Name="icProducts" BorderThickness="0" Background="Transparent" 
+         MouseDoubleClick="IcProducts_MouseDoubleClick"
+                ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                 <ListBox.ItemContainerStyle>
                     <Style TargetType="ListBoxItem">
                         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>

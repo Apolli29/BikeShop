@@ -182,6 +182,15 @@ namespace BikeShop
                 }
             }
         }
+        private void IcProducts_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (!CurrentUser.IsAdmin) return;
+
+            var selected = icProducts.SelectedItem as Products;
+            if (selected == null) return;
+
+            OpenEditWindow(selected);
+        }
 
         private void BtnLogout_Click(object sender, RoutedEventArgs e)
         {
