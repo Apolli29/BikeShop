@@ -177,6 +177,7 @@
     <None Include="BikeModel.edmx.diagram">
       <DependentUpon>BikeModel.edmx</DependentUpon>
     </None>
+    <None Include="docs\BikeStoreER.pdf" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -199,6 +200,8 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="docs\usecase123.png" />
+    <Resource Include="docs\блоксхема.png" />
     <Content Include="images\1.JPG">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
